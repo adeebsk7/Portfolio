@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adeeb | DevOps Intern</title>
+<style>
+  :root { color-scheme: light; --bg:#f1f5fa; --panel:#fff; --text:#13243b; --soft:#4b5f79; --accent:#1d5dc2; --line:#cbd8e8; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg:#0e1a2c; --panel:#16263e; --text:#e9f0f9; --soft:#a8bad2; --accent:#7cafff; --line:#2b405e; }
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font:16px/1.65 "Segoe UI", system-ui, sans-serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:880px; margin:auto; padding:0 20px; }
+  nav { background:var(--panel); border-bottom:1px solid var(--line); position:sticky; top:0; }
+  nav .wrap { display:flex; flex-wrap:wrap; gap:18px; padding-top:12px; padding-bottom:12px; }
+  nav strong { margin-right:auto; }
+  nav a { text-decoration:none; }
+  header { padding:72px 0 40px; }
+  h1 { font-size:clamp(2.4rem, 8vw, 4rem); line-height:1.1; margin-bottom:12px; }
+  header p, section p { color:var(--soft); max-width:62ch; }
+  section { padding:32px 0; border-top:1px solid var(--line); scroll-margin-top:60px; }
+  h2 { margin-bottom:16px; }
+  .timeline { border-left:3px solid var(--accent); padding-left:20px; }
+  .timeline div + div { margin-top:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; }
+  .card h3 { color:var(--accent); font-size:1.1rem; }
+  footer { padding:28px 0; color:var(--soft); }
+  header h1 { animation:rise .8s ease both; }
+  header p { overflow:hidden; white-space:nowrap; width:0; max-width:100%; border-right:2px solid var(--accent); font-family:Consolas, monospace; font-size:clamp(.6rem, 2.4vw, 1rem); animation:type 3s steps(60) .8s forwards; }
+  @keyframes rise { from { opacity:0; transform:translateY(24px); } }
+  @keyframes type { to { width:62ch; } }
+  .card { transition:transform .25s, box-shadow .25s, border-color .25s; }
+  .card:hover { transform:translateY(-6px); border-color:var(--accent); box-shadow:0 10px 24px rgba(29,93,194,.25); }
+  nav a { border-bottom:2px solid transparent; transition:border-color .25s; }
+  nav a:hover, nav a:focus-visible { border-color:var(--accent); }
+  @supports (animation-timeline: view()) {
+    section { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 35%; }
+    #contact { animation:none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; }
+    *, section { animation:none !important; transition:none !important; }
+    header p { width:auto; white-space:normal; border:0; }
+  }
+  :root { color-scheme:dark; --bg:#1a1036; --panel:#2a1b52; --text:#f6f2ff; --soft:#cbbdea; --accent:#ffc247; --line:#4a357f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1a1036; --panel:#2a1b52; --text:#f6f2ff; --soft:#cbbdea; --accent:#ffc247; --line:#4a357f; } }
+  body { background:linear-gradient(160deg, #1a1036, #2b1055 55%, #0f3057) fixed; }
+  .grid { align-items:start; }
+  summary { cursor:pointer; color:var(--accent); font-size:1.2rem; font-weight:700; margin-bottom:6px; }
+  details ul { margin:12px 0 0 18px; }
+  details[open] { border-color:var(--accent); }
+  details[open] ul { animation:rise .3s ease; }
+  .card:hover { box-shadow:0 10px 28px rgba(255,194,71,.25); }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <strong>Adeeb</strong>
+  <a href="#about">About</a>
+  <a href="#education">Education</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+
+<main class="wrap">
+  <header>
+    <h1>Hi, I’m Adeeb</h1>
+    <p>DevOps Intern | MTech CSE student</p>
+  </header>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p>I completed my BE in CSE in 2025 and am now pursuing an MTech. I am learning DevOps with AWS to build, deploy and manage applications reliably.</p>
+  </section>
+
+  <section id="education">
+    <h2>Education and training</h2>
+    <div class="timeline">
+      <div><strong>MTech in Computer Science and Engineering</strong><p>Pursuing</p></div>
+      <div><strong>BE in Computer Science and Engineering, 2025</strong><p>Guru Nanak Dev Engineering College, Bidar</p></div>
+      <div><strong>DevOps with AWS Training</strong><p>Hi-Ideals Technologies, started November 2026</p></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>DevOps skills I’m learning</h2><p style="margin-bottom:14px">Click a skill to know more.</p>
+    <div class="grid">
+      <details class="card" name="skill"><summary>Linux</summary><p>An open-source operating system that runs most servers.</p><p><strong>Focus:</strong> Basic commands and server usage</p><ul><li>Common commands: ls, cd, cp, mv, chmod, grep</li><li>Used for managing servers and services</li></ul></details>
+      <details class="card" name="skill"><summary>AWS</summary><p>Amazon’s cloud platform for on-demand servers, storage and networking.</p><p><strong>Focus:</strong> VPC, subnets, route tables, security groups, EC2</p><ul><li>EC2: virtual servers; S3: object storage</li><li>VPC: private network; IAM: users and permissions</li></ul></details>
+      <details class="card" name="skill"><summary>Git</summary><p>A version control system that tracks code changes and supports teamwork.</p><p><strong>Focus:</strong> Version control</p><ul><li>Common commands: clone, add, commit, push, pull</li><li>GitHub hosts Git repositories online</li></ul></details>
+      <details class="card" name="skill"><summary>Maven</summary><p>A tool that builds Java projects and manages their dependencies.</p><p><strong>Focus:</strong> Build automation</p><ul><li>Project settings live in pom.xml</li><li>Common phases: compile, test, package, install</li></ul></details>
+      <details class="card" name="skill"><summary>Docker</summary><p>Packages an application with its dependencies into portable containers.</p><p><strong>Focus:</strong> Containers</p><ul><li>A Dockerfile describes how to build an image</li><li>A container is a running instance of an image</li></ul></details>
+      <details class="card" name="skill"><summary>Jenkins</summary><p>An automation server that builds, tests and deploys code (CI/CD).</p><p><strong>Focus:</strong> CI/CD pipelines</p><ul><li>Pipelines are written in a Jenkinsfile</li><li>Plugins connect it with Git, Maven and Docker</li></ul></details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    
+    <p>Email: <a href="mailto:adeebshaikh148@gmail.com">adeebshaikh148@gmail.com</a></p>
+  </section>
+</main>
+<footer class="wrap">© 2026 Adeeb</footer>
+</body>
+</html>
