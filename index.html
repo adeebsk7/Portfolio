@@ -46,30 +46,69 @@
     *, section { animation:none !important; transition:none !important; }
     header p { width:auto; white-space:normal; border:0; }
   }
-  :root { color-scheme:dark; --bg:#1a1036; --panel:#2a1b52; --text:#f6f2ff; --soft:#cbbdea; --accent:#ffc247; --line:#4a357f; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#1a1036; --panel:#2a1b52; --text:#f6f2ff; --soft:#cbbdea; --accent:#ffc247; --line:#4a357f; } }
-  body { background:linear-gradient(160deg, #1a1036, #2b1055 55%, #0f3057) fixed; }
+  :root { color-scheme:dark; --bg:#06141f; --panel:#0d2536; --text:#effaff; --soft:#a9c6d3; --accent:#38e8d0; --line:#1d4a60; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#06141f; --panel:#0d2536; --text:#effaff; --soft:#a9c6d3; --accent:#38e8d0; --line:#1d4a60; } }
+  body { background:linear-gradient(160deg, #06141f, #0a2a3b 55%, #14213d) fixed; }
   .grid { align-items:start; }
   summary { cursor:pointer; color:var(--accent); font-size:1.2rem; font-weight:700; margin-bottom:6px; }
   details ul { margin:12px 0 0 18px; }
   details[open] { border-color:var(--accent); }
   details[open] ul { animation:rise .3s ease; }
-  .card:hover { box-shadow:0 10px 28px rgba(255,194,71,.25); }
+  .card:hover { box-shadow:0 10px 28px rgba(56,232,208,.28); }
+  .welcome { min-height:85vh; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:32px; align-items:center; }
+  .welcome .hello { animation:none; width:auto; border:0; color:var(--accent); font-size:1.1rem; margin-bottom:8px; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+  .btn { padding:11px 22px; border:2px solid var(--accent); border-radius:6px; text-decoration:none; font-weight:600; transition:transform .2s; }
+  .btn:hover { transform:translateY(-3px); }
+  .btn.main { background:var(--accent); color:#06141f; }
+  pre { background:#02080e; color:#8df0b5; border:1px solid var(--line); border-radius:10px; padding:22px; overflow-x:auto; line-height:2; box-shadow:0 16px 40px rgba(0,0,0,.4); animation:rise 1s ease both; }
+  #splash { position:fixed; inset:0; z-index:99; display:grid; place-items:center; text-align:center; padding:20px; background:#040d15; animation:leave .8s ease 2.8s forwards; }
+  #splash strong { display:block; font-size:clamp(3rem, 14vw, 6rem); color:var(--accent); animation:rise 1s ease both; }
+  #splash span { font-size:1.3rem; }
+  #splash i { display:block; height:4px; margin-top:24px; background:var(--accent); animation:load 2.8s linear both; }
+  @keyframes load { from { width:0; } to { width:100%; } }
+  @keyframes leave { to { opacity:0; visibility:hidden; } }
+  @media (prefers-reduced-motion: reduce) { #splash { display:none; } }
+  h1, #splash strong { background:linear-gradient(90deg, #38e8d0, #5aa9ff, #b48cff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  nav { background:rgba(6,20,31,.8); backdrop-filter:blur(10px); z-index:5; }
+  .card { border-radius:14px; border-top:3px solid var(--accent); }
+  .btn { border-radius:30px; }
+  body { font-family:Inter, "Segoe UI", system-ui, sans-serif; }
+  header p { animation:rise .8s ease .2s both; width:auto; white-space:normal; border:0; font-family:inherit; font-size:1.2rem; }
+  h1 { letter-spacing:-.02em; }
+  section { padding:56px 0; }
+  h2 { font-size:1.7rem; }
+  h2::after { content:""; display:block; width:48px; height:3px; margin-top:8px; background:var(--accent); }
+  .card { padding:22px; }
+  .card:hover { transform:translateY(-3px); }
+  #splash { animation-delay:2s; }
+  #splash i { animation-duration:2s; }
+  footer { text-align:center; border-top:1px solid var(--line); }
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div><strong>Welcome</strong><span>to Adeeb’s portfolio</span><i></i></div></div>
 <nav><div class="wrap">
   <strong>Adeeb</strong>
   <a href="#about">About</a>
   <a href="#education">Education</a>
   <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
   <a href="#contact">Contact</a>
 </div></nav>
 
 <main class="wrap">
-  <header>
-    <h1>Hi, I’m Adeeb</h1>
-    <p>DevOps Intern | MTech CSE student</p>
+  <header class="welcome">
+    <div>
+      
+      <h1>Hi, I’m Adeeb</h1>
+      <p>DevOps Intern | MTech CSE student</p>
+      <div class="actions"><a class="btn main" href="#skills">View my skills</a><a class="btn" href="mailto:adeebshaikh148@gmail.com">Contact me</a></div>
+    </div>
+    <pre aria-label="Deployment pipeline">$ git push origin main
+$ mvn package
+$ docker build -t app .
+# Code → Build → Container → Deploy</pre>
   </header>
 
   <section id="about">
@@ -98,12 +137,31 @@
     </div>
   </section>
 
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="card"><h3>Portfolio website on a cloud server (in progress)</h3><p>A responsive HTML and CSS site, versioned with Git and GitHub, to be served by Nginx on AWS EC2.</p></div>
+  </section>
+
+  <section id="roadmap">
+    <h2>My DevOps roadmap</h2>
+    <div class="timeline">
+      <div><strong>1. Foundation</strong><p>Linux, networking and Git</p></div>
+      <div><strong>2. Cloud</strong><p>Core AWS services</p></div>
+      <div><strong>3. Automation</strong><p>Maven, Jenkins and Docker</p></div>
+    </div>
+  </section>
+
+  <section id="goal">
+    <h2>Career goal</h2>
+    <p>To grow into a skilled DevOps engineer who automates delivery and keeps applications reliable.</p>
+  </section>
+
   <section id="contact">
     <h2>Contact</h2>
     
     <p>Email: <a href="mailto:adeebshaikh148@gmail.com">adeebshaikh148@gmail.com</a></p>
   </section>
 </main>
-<footer class="wrap">© 2026 Adeeb</footer>
+<footer class="wrap">© 2026 Adeeb · Built with HTML and CSS</footer>
 </body>
 </html>
